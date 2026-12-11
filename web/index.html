@@ -1315,10 +1315,11 @@ i[data-ic]{display:grid;place-items:center;font-style:normal}
     if(p.done||p.error){ $("installUpd").disabled=false; }
   };
   window.showApkUpdate=function(url,ver){
-    apkUrl=url; $("apkBanner").hidden=false; $("installUpd").hidden=false;
-    // 🎁 small pop-up once per app start
-    var seen=false; try{ seen=sessionStorage.getItem("updPop")===String(url); sessionStorage.setItem("updPop", String(url)); }catch(e){}
-    if(!seen && !window.__updPopShown){ window.__updPopShown=true; $("updPopT").textContent="في تحديث جديد"+(ver?" "+ver:"")+" 🎉"; $("updPop").hidden=false; }
+    apkUrl=url; $("installUpd").hidden=false;
+    // silent: the new version installs by itself when the app is closed; the banner only shows
+    // when Android still needs the one-time permission
+    var sil=false; try{ sil=!!(native && native.silentUpdates && native.silentUpdates()); }catch(e){}
+    if(!sil) $("apkBanner").hidden=false;
   };
   $("updPopLater").onclick=function(){ $("updPop").hidden=true; };
   $("updPopGo").onclick=function(){ $("updPop").hidden=true; renderSettings(); startInstall(); };
