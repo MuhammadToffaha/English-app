@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>English for Boudy &amp; Anoos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="fonts.css">
+<script src="icons.js"></script>
 <style>
 /* Layout: notebook page. Sticky top bar (home · page pad · settings), then one of four views: home / unit / page / settings */
 :root{
@@ -153,7 +153,7 @@ a.lnk{color:var(--blue);font-weight:800}
 .testsrow{display:flex;gap:10px;flex-wrap:wrap}
 .tbtn2.spell{background:#8a4fd8}
 /* daily words */
-.daily{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:linear-gradient(135deg,#fff6d6,#ffe9a8);border:3px solid var(--sun);border-radius:26px;padding:14px 18px}
+.daily{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:#ffe9a8;border:3px solid var(--sun);border-radius:26px;padding:14px 18px}
 .daily .dic{font-size:2.8rem;line-height:1}
 .daily .dt{flex:1;display:flex;flex-direction:column;gap:2px}
 .daily .dt b{font-size:1.3rem}
@@ -164,7 +164,7 @@ a.lnk{color:var(--blue);font-weight:800}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 .stickers{font-size:1.8rem;letter-spacing:4px;direction:ltr;text-align:center;overflow-wrap:anywhere}
 /* leaderboard */
-.boardbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:linear-gradient(135deg,#e8efff,#d4e1ff);border:3px solid var(--blue);border-radius:26px;padding:12px 18px}
+.boardbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:#d4e1ff;border:3px solid var(--blue);border-radius:26px;padding:12px 18px}
 .boardbtn .dic{font-size:2.6rem;line-height:1}
 .boardbtn .dt{flex:1;display:flex;flex-direction:column;gap:2px}
 .boardbtn .dt b{font-size:1.25rem}
@@ -269,15 +269,18 @@ a.lnk{color:var(--blue);font-weight:800}
 .banner button{background:var(--sun);color:var(--ink);border:none;border-radius:12px;padding:8px 16px;font-weight:800}
 @media (max-width:560px){.emo{font-size:2rem}.word{font-size:1.5rem}.pic{width:64px;height:54px}.pnum{min-width:120px;font-size:2.2rem}.arrow{width:56px;height:56px}.spk{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ic{width:24px;height:24px}
+.tbtn{display:grid;place-items:center}
+i[data-ic]{display:grid;place-items:center;font-style:normal}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="topin">
-    <button class="tbtn" id="homeBtn" aria-label="الرئيسية">🏠</button>
+    <button class="tbtn" id="homeBtn" aria-label="الرئيسية"><i data-ic=house></i></button>
     <button class="tbtn back" id="backBtn" aria-label="رجوع">↩️</button>
     <div class="ttl" id="ttl">📖 English for Boudy &amp; Anoos</div>
-    <button class="tbtn" id="setBtn" aria-label="الإعدادات">⚙️</button>
+    <button class="tbtn" id="setBtn" aria-label="الإعدادات"><i data-ic=settings></i></button>
   </div>
 </header>
 
